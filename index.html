@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Bot IA | PRO</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Guarantee button clicks always work */
+        * {
+            -webkit-tap-highlight-color: rgba(139, 92, 246, 0.2) !important;
+        }
+
+        button,
+        .p-btn,
+        .tf-btn,
+        .tf-item,
+        #analyzeBtn {
+            cursor: pointer !important;
+            pointer-events: auto !important;
+            position: relative;
+            z-index: 1;
+        }
+
+        #protected-content {
+            display: block !important;
+            opacity: 1 !important;
+        }
+
+        .analysis-overlay {
+            display: none;
+        }
+
+        .analysis-overlay.active {
+            display: flex !important;
+        }
+
+        /* TradingView chart container */
+        .tv-chart-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 5;
+        }
+
+        .tv-chart-container iframe {
+            border: none !important;
+            display: block;
+        }
+
+        #tv_chart_widget {
+            width: 100% !important;
+            height: 100% !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Main App Header (Fixed at Top) -->
+    <header class="app-header">
+        <div class="app-brand">
+            <svg class="ai-bot-icon premium-logo hacker-bot" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Outer Geometric Ring -->
+                <polygon points="30,2 58,16 58,44 30,58 2,44 2,16" fill="#000" fill-opacity="0.3" stroke="#00ff41" stroke-width="1.5" stroke-opacity="0.5">
+                    <animateTransform attributeName="transform" type="rotate" from="0 30 30" to="360 30 30" dur="20s" repeatCount="indefinite"/>
+                </polygon>
+                
+                <!-- Hacker Hood Silhouette -->
+                <path d="M 30 8 C 12 8 10 20 10 35 C 10 50 15 52 30 52 C 45 52 50 50 50 35 C 50 20 48 8 30 8 Z" fill="#050a05" stroke="#00ff41" stroke-width="2"/>
+                
+                <!-- Inner Face Void -->
+                <path d="M 30 18 C 22 18 18 25 18 36 C 18 45 24 47 30 47 C 36 47 42 45 42 36 C 42 25 38 18 30 18 Z" fill="#000" />
+                
+                <!-- Glowing Aggressive Eyes -->
+                <rect x="21" y="28" width="7" height="3" fill="#00ff41" rx="1">
+                    <animate attributeName="opacity" values="1;0.2;1;1;1" dur="4s" repeatCount="indefinite" />
+                </rect>
+                <rect x="32" y="28" width="7" height="3" fill="#00ff41" rx="1">
+                    <animate attributeName="opacity" values="1;0.2;1;1;1" dur="4s" repeatCount="indefinite" />
+                </rect>
+
+                <!-- Data Stream Tear Lines -->
+                <path d="M 24 33 L 24 40 M 36 33 L 36 38" stroke="#008f11" stroke-width="1.5" stroke-linecap="round"/>
+                
+                <!-- Matrix Cyber Tech Lines -->
+                <path d="M 18 36 L 12 30 M 42 36 L 48 30" stroke="#008f11" stroke-width="2" stroke-opacity="0.8"/>
+            </svg>
+            <div class="brand-text">
+                <span class="bt-power">Power</span><span class="bt-bot">Bot</span><span class="bt-ia">IA</span>
+            </div>
+        </div>
+        <div class="app-status">
+            <div class="status-dot"></div>
+            <span>Live Feed Active</span>
+        </div>
+    </header>
+
+    <!-- Main App Content Container -->
+    <div id="protected-content">
+
+        <!-- Chart Section -->
+        <div class="display-area">
+            <!-- TradingView Widget Container -->
+            <div class="tv-chart-container">
+                <!-- Pair label overlay on top of chart -->
+                <div class="chart-info" style="pointer-events:none;">
+                    <div class="pair-label" id="chartPair">EUR/USD</div>
+                </div>
+                <!-- TradingView chart renders here -->
+                <div id="tv_chart_widget"></div>
+            </div>
+
+
+            <!-- Analysis Overlay -->
+            <div class="analysis-overlay" id="analysisOverlay">
+                <div id="loadingView" class="loading-container">
+                    <div class="loader-row">
+                        <div class="step-text" id="stepText">Loading...</div>
+                    </div>
+                    <div id="processingPairLabel" class="analyzing-subtext"></div>
+                </div>
+                <div class="result-box dashboard-result" id="resultView" style="display:none;">
+                    <!-- Mega Signal Banner -->
+                    <div class="dash-mega-banner" id="megaBanner">
+                        <div class="bg-arrow top-arrow"></div>
+                        <div class="bg-arrow bottom-arrow"></div>
+                        <div class="mega-signal-box" id="megaSignalBox">
+                            <span id="resTextMain">BUY</span>
+                        </div>
+                    </div>
+
+                    <!-- Dash Subheader -->
+                    <div class="dash-subheader">
+                        <div class="sh-left">
+                            <div class="sh-pair" id="resPairDisplay">EUR/USD</div>
+                            <div class="sh-tf" id="resTfDisplay">1 Minute</div>
+                        </div>
+                        <div class="sh-right" id="resSubStatus">
+                            <svg class="trend-icon" id="resTrendIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                                <polyline points="16 7 22 7 22 13"></polyline>
+                            </svg>
+                            <span id="resSubText">Buy</span>
+                            <span class="trend-arrow" id="resTrendArrow">▲</span>
+                        </div>
+                    </div>
+
+                    <!-- 4 Advanced Dashboard Cards -->
+                    <div class="dash-grid">
+                        <!-- Card 0: AI REASONING (OLD WEBSITE FORMAT) -->
+                        <div class="dash-card full-width" id="reasoningCard" style="display: none;">
+                            <div class="dc-title">ملخص أسباب التوقع (تقييم AI)</div>
+                            <div class="reasoning-content" style="text-align: right; direction: rtl;">
+                                <h4 style="color: #f59e0b; margin-bottom: 5px; font-size: 0.9rem;">1. ملخص التحليل</h4>
+                                <p id="aiSummary" style="color: rgba(255,255,255,0.8); font-size: 0.85rem; line-height: 1.6; margin-bottom: 15px;">
+                                    جارٍ الفحص...
+                                </p>
+
+                                <h4 style="color: #f59e0b; margin-bottom: 5px; font-size: 0.9rem;">2. العوامل الرئيسية</h4>
+                                <ul style="list-style: none; padding: 0; margin-bottom: 15px; color: rgba(255,255,255,0.8); font-size: 0.85rem;">
+                                    <li style="margin-bottom: 6px;">▪ <strong>نسبة الثقة:</strong> <span id="aiConf" style="color: #fff; font-weight: bold;">---</span></li>
+                                    <li style="margin-bottom: 6px;">▪ <strong>الزخم (ZAKHAM):</strong> <span id="aiMom" style="color: #fff; font-weight: bold;">---</span></li>
+                                    <li style="margin-bottom: 6px;">▪ <strong>الضغط (DAGHT):</strong> <span id="aiPres" style="color: #fff; font-weight: bold;">---</span></li>
+                                    <li style="margin-bottom: 6px;">▪ <strong>التذبذب (TATHABDUB):</strong> <span id="aiVol" style="color: #fff; font-weight: bold;">---</span></li>
+                                    <li style="margin-bottom: 6px;">▪ <strong>التدفق (TADAFFUQ):</strong> <span id="aiFlow" style="color: #fff; font-weight: bold;">---</span></li>
+                                </ul>
+
+                                <div style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); font-size: 0.95rem; font-weight: bold; text-align: center;">
+                                    ▪ الدخول: <span style="color:#00ff41;">في الشمعة الجديدة</span> | الانتهاء: <span style="color:#00ff41;">1 دقيقة</span> | الاتجاه: <span id="aiEntryDir">---</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 1: V4 STRATEGY -->
+                        <div class="dash-card">
+                            <div class="dc-title">V4 STRATEGY</div>
+                            <div class="dc-row"><span>Active Mode</span><strong id="valStrategy">---</strong></div>
+                            <div class="dc-row"><span>Price Action</span><strong id="valPattern">---</strong></div>
+                            <div class="dc-row"><span>Target FVG</span><strong id="valFVG">---</strong></div>
+                        </div>
+
+                        <!-- Card 2: INDICATORS -->
+                        <div class="dash-card">
+                            <div class="dc-title">INDICATORS</div>
+                            <div class="dc-row"><span>RSI (14)</span><strong id="valRSI">---</strong></div>
+                            <div class="dc-row"><span>EMA (10)</span><strong id="valEMA">---</strong></div>
+                            <div class="dc-row"><span>Supertrend</span><strong id="valSupertrend">---</strong></div>
+                        </div>
+
+                        <!-- Card 3: S/R LEVELS -->
+                        <div class="dash-card">
+                            <div class="dc-title">S/R LEVELS</div>
+                            <div class="dc-row"><span>Resistance</span><strong id="valRes">---</strong></div>
+                            <div class="dc-row"><span>Support</span><strong id="valSup">---</strong></div>
+                            <div class="dc-row"><span>Channel Width</span><strong id="valRange">---</strong></div>
+                        </div>
+
+                        <!-- Card 4: SIGNAL OUTPUT -->
+                        <div class="dash-card">
+                            <div class="dc-title">SIGNAL OUTPUT</div>
+                            <div class="dc-row"><span>Predicted Move</span><strong id="valDir">---</strong></div>
+                            <div class="dc-row"><span>Strategy Score</span><strong id="valScore">---</strong></div>
+                            <div class="dc-row dc-highlight"><span>Confidence</span><strong id="valAccuracy" class="accuracy-gold">---</strong></div>
+                        </div>
+
+                        <!-- Card 6: DUAL BRAIN CONSENSUS -->
+                        <div class="dash-card full-width">
+                            <div class="dc-title">DUAL BRAIN CONSENSUS
+                                <span id="consensusStatus" class="consensus-badge">ANALYZING...</span>
+                            </div>
+                            <div class="dc-row">
+                                <div class="consensus-item">
+                                    <span class="c-label">🧠 Brain 1 — IA Engine (5m):</span>
+                                    <strong id="resNewBrain">---</strong>
+                                    <div class="c-reason" id="resNewReason">Awaiting 5-minute analysis...</div>
+                                </div>
+                            </div>
+                            <div class="dc-row">
+                                <div class="consensus-item">
+                                    <span class="c-label">🔬 Brain 2 — V4 Engine (1h):</span>
+                                    <strong id="resOldBrain">---</strong>
+                                    <div class="c-reason" id="resOldReason">Awaiting 1-hour analysis...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="cooldownView" class="cooldown-box" style="display:none;">
+                    <div class="cooldown-icon">⏳</div>
+                    <div class="cooldown-message">Cooldown Active</div>
+                    <div class="cooldown-timer" id="cooldownTimer">15</div>
+                    <div class="cooldown-sub">Wait before next analysis</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeframe Selector -->
+        <div class="controls">
+            <div class="tf-selector">
+                <div class="tf-btn" id="tfBtn">
+                    <span id="tfLabel">1 Minute</span>
+                </div>
+                <div class="tf-menu" id="tfMenu">
+                    <div class="tf-item" data-v="1min" data-tv="1">1 Minute</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analyze Button -->
+        <div class="analyze-box">
+            <button class="main-btn" id="analyzeBtn" type="button">
+                START SMART ANALYSIS
+                <span id="btnPairBadge"></span>
+            </button>
+        </div>
+
+        <!-- Search + Currency Grid -->
+        <input type="text" id="pairSearch" placeholder="🔍 Search pair..." autocomplete="off" />
+        <div class="grid-header">Currency Pairs</div>
+        <div class="pairs-container" id="pairsGrid"></div>
+    </div>
+
+    <!-- Site Footer -->
+    <footer class="site-footer" dir="rtl">
+        أدوات شعيب - تحليل احترافي لسوق الفوركس | جميع الحقوق محفوظة 2026 &copy;
+    </footer>
+
+    <!-- TradingView Chart Library -->
+    <script src="https://s3.tradingview.com/tv.js"></script>
+    <!-- Analysis Engine (no chart dependency) -->
+    <script src="js/api.js"></script>
+    <script src="js/v4_engine.js"></script>
+    <!-- Dual Brain IA Engine (5min Brain) -->
+    <script src="ia/advanced_indicators.js"></script>
+    <script src="ia/analysis_modules.js"></script>
+    <script src="ia/market_classifier.js"></script>
+    <script src="ia/ai_engine.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

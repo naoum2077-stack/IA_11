@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="HandheldFriendly" content="true">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a0e1a">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Power Bot IA - Professional trading analysis powered by AI with real-time technical indicators, live charts, and intelligent buy/sell signals.">
+    <meta name="keywords" content="forex trading, AI trading, technical analysis, forex signals, trading bot, MFI, RSI, EMA, forex indicators">
+    <meta name="author" content="Power Bot IA">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Power Bot IA">
+    <meta property="og:description" content="Professional AI-powered forex trading analysis with real-time indicators and live charts">
+    <meta property="og:image" content="/og-image.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Power Bot IA">
+    <meta name="twitter:description" content="Professional AI-powered forex trading analysis">
+    <meta name="twitter:image" content="/og-image.png">
+
+    <title>Power Bot IA - Professional Trading Analysis</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <canvas id="matrix-bg"></canvas>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="52" height="52" viewBox="0 0 80 70" fill="none" xmlns="http://www.w3.org/2000/svg" class="hacker-laptop-svg">
+                        <defs>
+                            <filter id="laptopGlow">
+                                <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                                <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                            </filter>
+                            <filter id="screenGlow">
+                                <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                                <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                            </filter>
+                        </defs>
+                        <!-- Laptop base -->
+                        <rect x="8" y="46" width="64" height="10" rx="3" fill="#001a00" stroke="#00ff41" stroke-width="1.5" filter="url(#laptopGlow)"/>
+                        <!-- Keyboard lines -->
+                        <rect x="16" y="50" width="6" height="1.5" rx="0.5" fill="#00ff41" opacity="0.5"/>
+                        <rect x="25" y="50" width="6" height="1.5" rx="0.5" fill="#00ff41" opacity="0.5"/>
+                        <rect x="34" y="50" width="6" height="1.5" rx="0.5" fill="#00ff41" opacity="0.5"/>
+                        <rect x="43" y="50" width="6" height="1.5" rx="0.5" fill="#00ff41" opacity="0.5"/>
+                        <rect x="52" y="50" width="6" height="1.5" rx="0.5" fill="#00ff41" opacity="0.5"/>
+                        <rect x="20" y="53" width="40" height="1.5" rx="0.5" fill="#00ff41" opacity="0.3"/>
+                        <!-- Laptop screen bezel -->
+                        <rect x="10" y="4" width="60" height="44" rx="4" fill="#000d00" stroke="#00ff41" stroke-width="2" filter="url(#laptopGlow)"/>
+                        <!-- Screen surface -->
+                        <rect x="14" y="8" width="52" height="36" rx="2" fill="#000800"/>
+                        <!-- Screen green glow bg -->
+                        <rect x="14" y="8" width="52" height="36" rx="2" fill="#00ff41" opacity="0.04"/>
+                        <!-- === ROBOT FACE ON SCREEN === -->
+                        <!-- Robot body on screen -->
+                        <rect x="28" y="16" width="24" height="20" rx="3" fill="#001a00" stroke="#00ff41" stroke-width="1" filter="url(#screenGlow)"/>
+                        <!-- Robot head top -->
+                        <rect x="33" y="12" width="14" height="6" rx="2" fill="#000d00" stroke="#00ff41" stroke-width="1"/>
+                        <line x1="40" y1="12" x2="40" y2="16" stroke="#00ff41" stroke-width="1"/>
+                        <circle cx="40" cy="11" r="1.5" fill="#00ff41" class="antenna-blink" filter="url(#screenGlow)"/>
+                        <!-- Robot eyes -->
+                        <rect x="30" y="19" width="7" height="5" rx="1.5" fill="#002200" stroke="#00ff41" stroke-width="0.8"/>
+                        <rect x="43" y="19" width="7" height="5" rx="1.5" fill="#002200" stroke="#00ff41" stroke-width="0.8"/>
+                        <circle cx="33.5" cy="21.5" r="2" fill="#00ff41" class="hacker-eye" filter="url(#screenGlow)"/>
+                        <circle cx="46.5" cy="21.5" r="2" fill="#00ff41" class="hacker-eye" filter="url(#screenGlow)"/>
+                        <circle cx="33.5" cy="21.5" r="0.8" fill="#001a00"/>
+                        <circle cx="46.5" cy="21.5" r="0.8" fill="#001a00"/>
+                        <!-- Robot mouth -->
+                        <rect x="33" y="28" width="14" height="3" rx="1.5" fill="#002200" stroke="#00ff41" stroke-width="0.8"/>
+                        <rect x="34.5" y="29" width="3" height="1" rx="0.5" fill="#00ff41" class="mouth-seg"/>
+                        <rect x="39" y="29" width="3" height="1" rx="0.5" fill="#00ff41" class="mouth-seg" opacity="0.5"/>
+                        <rect x="43" y="29" width="3" height="1" rx="0.5" fill="#00ff41" class="mouth-seg"/>
+                        <!-- Robot arms -->
+                        <rect x="22" y="22" width="6" height="3" rx="1.5" fill="#001a00" stroke="#00ff41" stroke-width="0.8"/>
+                        <rect x="52" y="22" width="6" height="3" rx="1.5" fill="#001a00" stroke="#00ff41" stroke-width="0.8"/>
+                        <!-- Screen scan line -->
+                        <rect x="14" y="8" width="52" height="1.5" rx="1" fill="#00ff41" opacity="0.2" class="scan-line"/>
+                        <!-- Screen corner dots -->
+                        <circle cx="16" cy="10" r="1" fill="#00ff41" opacity="0.5"/>
+                        <circle cx="64" cy="10" r="1" fill="#00ff41" opacity="0.5"/>
+                        <!-- Hinge line -->
+                        <line x1="8" y1="47" x2="72" y2="47" stroke="#00ff41" stroke-width="1" opacity="0.6"/>
+                    </svg>
+                </div>
+                <h1>Power Bot <span class="gradient-text">IA</span></h1>
+            </div>
+            <div class="status-bar">
+                <div class="status-indicator" id="statusIndicator">
+                    <span class="status-dot"></span>
+                    <span id="statusText">Ready</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Control Panel -->
+            <section class="control-panel">
+                <div class="control-group">
+                    <label for="currencyPair">Currency Pair</label>
+                    <select id="currencyPair" class="select-input" aria-label="Select currency pair">
+                        <optgroup label="Major Pairs">
+                            <option value="EUR/USD">EUR/USD - Euro / US Dollar</option>
+                            <option value="USD/JPY">USD/JPY - US Dollar / Japanese Yen</option>
+                            <option value="GBP/USD">GBP/USD - British Pound / US Dollar</option>
+                            <option value="USD/CHF">USD/CHF - US Dollar / Swiss Franc</option>
+                            <option value="USD/CAD">USD/CAD - US Dollar / Canadian Dollar</option>
+                            <option value="AUD/USD">AUD/USD - Australian Dollar / US Dollar</option>
+                            <option value="NZD/USD">NZD/USD - New Zealand Dollar / US Dollar</option>
+                        </optgroup>
+                        <optgroup label="EUR Cross Pairs">
+                            <option value="EUR/GBP">EUR/GBP - Euro / British Pound</option>
+                            <option value="EUR/JPY">EUR/JPY - Euro / Japanese Yen</option>
+                            <option value="EUR/CHF">EUR/CHF - Euro / Swiss Franc</option>
+                            <option value="EUR/AUD">EUR/AUD - Euro / Australian Dollar</option>
+                            <option value="EUR/CAD">EUR/CAD - Euro / Canadian Dollar</option>
+                            <option value="EUR/NZD">EUR/NZD - Euro / New Zealand Dollar</option>
+                        </optgroup>
+                        <optgroup label="GBP Cross Pairs">
+                            <option value="GBP/JPY">GBP/JPY - British Pound / Japanese Yen</option>
+                            <option value="GBP/CHF">GBP/CHF - British Pound / Swiss Franc</option>
+                            <option value="GBP/AUD">GBP/AUD - British Pound / Australian Dollar</option>
+                            <option value="GBP/CAD">GBP/CAD - British Pound / Canadian Dollar</option>
+                            <option value="GBP/NZD">GBP/NZD - British Pound / New Zealand Dollar</option>
+                        </optgroup>
+                        <optgroup label="JPY Cross Pairs">
+                            <option value="AUD/JPY">AUD/JPY - Australian Dollar / Japanese Yen</option>
+                            <option value="CAD/JPY">CAD/JPY - Canadian Dollar / Japanese Yen</option>
+                            <option value="NZD/JPY">NZD/JPY - New Zealand Dollar / Japanese Yen</option>
+                            <option value="CHF/JPY">CHF/JPY - Swiss Franc / Japanese Yen</option>
+                        </optgroup>
+                        <optgroup label="Other Cross Pairs">
+                            <option value="AUD/CAD">AUD/CAD - Australian Dollar / Canadian Dollar</option>
+                            <option value="AUD/CHF">AUD/CHF - Australian Dollar / Swiss Franc</option>
+                            <option value="AUD/NZD">AUD/NZD - Australian Dollar / New Zealand Dollar</option>
+                            <option value="CAD/CHF">CAD/CHF - Canadian Dollar / Swiss Franc</option>
+                            <option value="NZD/CHF">NZD/CHF - New Zealand Dollar / Swiss Franc</option>
+                            <option value="NZD/CAD">NZD/CAD - New Zealand Dollar / Canadian Dollar</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="timeframe">Timeframe</label>
+                    <select id="timeframe" class="select-input" aria-label="Select timeframe" disabled>
+                        <option value="5min" selected>5 Minutes</option>
+                    </select>
+                </div>
+
+                <div class="btn-group">
+                    <button id="aiBotBtn" class="btn-ai" aria-label="AI Bot Analysis">
+                        <span class="btn-icon">
+                            <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="hacker-bot-svg-btn">
+                                <rect x="10" y="16" width="44" height="36" rx="6" fill="#001a00" stroke="#00ff41" stroke-width="2"/>
+                                <rect x="24" y="8" width="16" height="10" rx="3" fill="#001a00" stroke="#00ff41" stroke-width="1.5"/>
+                                <line x1="32" y1="8" x2="32" y2="16" stroke="#00ff41" stroke-width="1.5"/>
+                                <rect x="18" y="26" width="10" height="8" rx="2" fill="#003300"/>
+                                <rect x="36" y="26" width="10" height="8" rx="2" fill="#003300"/>
+                                <circle cx="23" cy="30" r="3" fill="#00ff41" class="hacker-eye"/>
+                                <circle cx="41" cy="30" r="3" fill="#00ff41" class="hacker-eye"/>
+                                <rect x="22" y="40" width="20" height="3" rx="1.5" fill="#00ff41" opacity="0.6"/>
+                                <rect x="2" y="32" width="8" height="4" rx="2" fill="#001a00" stroke="#00ff41" stroke-width="1.5"/>
+                                <rect x="54" y="32" width="8" height="4" rx="2" fill="#001a00" stroke="#00ff41" stroke-width="1.5"/>
+                            </svg>
+                        </span>
+                        AI Bot
+                    </button>
+                </div>
+            </section>
+
+            <!-- AI Bot Result Panel -->
+            <section class="ai-result-section" id="aiResultSection" style="display: none;">
+
+                <!-- AI Decision Card -->
+                <div class="ai-decision-card" id="aiDecisionCard">
+                    <div class="ai-card-header">
+                        <div class="ai-logo">
+                            <span class="ai-logo-icon">
+                                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="hacker-bot-svg">
+                                    <defs>
+                                        <filter id="glow">
+                                            <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+                                            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                                        </filter>
+                                        <filter id="eyeglow">
+                                            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                                            <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                                        </filter>
+                                    </defs>
+                                    <!-- Body -->
+                                    <rect x="8" y="16" width="48" height="38" rx="7" fill="#001a00" stroke="#00ff41" stroke-width="2" filter="url(#glow)"/>
+                                    <!-- Head antenna -->
+                                    <rect x="22" y="6" width="20" height="12" rx="4" fill="#000d00" stroke="#00ff41" stroke-width="1.5"/>
+                                    <line x1="32" y1="6" x2="32" y2="16" stroke="#00ff41" stroke-width="2" stroke-linecap="round"/>
+                                    <circle cx="32" cy="4" r="2.5" fill="#00ff41" filter="url(#eyeglow)" class="antenna-blink"/>
+                                    <!-- Eyes -->
+                                    <rect x="14" y="24" width="13" height="10" rx="3" fill="#002200" stroke="#00ff41" stroke-width="1"/>
+                                    <rect x="37" y="24" width="13" height="10" rx="3" fill="#002200" stroke="#00ff41" stroke-width="1"/>
+                                    <ellipse cx="20.5" cy="29" rx="4" ry="4" fill="#00ff41" filter="url(#eyeglow)" class="hacker-eye"/>
+                                    <ellipse cx="43.5" cy="29" rx="4" ry="4" fill="#00ff41" filter="url(#eyeglow)" class="hacker-eye"/>
+                                    <ellipse cx="20.5" cy="29" rx="1.5" ry="1.5" fill="#001a00"/>
+                                    <ellipse cx="43.5" cy="29" rx="1.5" ry="1.5" fill="#001a00"/>
+                                    <!-- Mouth / data display -->
+                                    <rect x="18" y="40" width="28" height="5" rx="2.5" fill="#002200" stroke="#00ff41" stroke-width="1"/>
+                                    <rect x="20" y="41.5" width="6" height="2" rx="1" fill="#00ff41" class="mouth-seg"/>
+                                    <rect x="29" y="41.5" width="6" height="2" rx="1" fill="#00ff41" class="mouth-seg" opacity="0.5"/>
+                                    <rect x="38" y="41.5" width="6" height="2" rx="1" fill="#00ff41" class="mouth-seg"/>
+                                    <!-- Circuit lines -->
+                                    <line x1="8" y1="22" x2="14" y2="22" stroke="#00ff41" stroke-width="1" opacity="0.5"/>
+                                    <line x1="50" y1="22" x2="56" y2="22" stroke="#00ff41" stroke-width="1" opacity="0.5"/>
+                                    <line x1="8" y1="36" x2="14" y2="36" stroke="#00ff41" stroke-width="1" opacity="0.5"/>
+                                    <line x1="50" y1="36" x2="56" y2="36" stroke="#00ff41" stroke-width="1" opacity="0.5"/>
+                                    <!-- Arms -->
+                                    <rect x="0" y="28" width="9" height="5" rx="2.5" fill="#001a00" stroke="#00ff41" stroke-width="1.5"/>
+                                    <rect x="55" y="28" width="9" height="5" rx="2.5" fill="#001a00" stroke="#00ff41" stroke-width="1.5"/>
+                                    <!-- Scan line -->
+                                    <rect x="8" y="16" width="48" height="2" rx="1" fill="#00ff41" opacity="0.15" class="scan-line"/>
+                                </svg>
+                            </span>
+                            <div>
+                                <h2>AI Trading Bot</h2>
+                                <span class="ai-subtitle">Multi-School Analysis Engine</span>
+                            </div>
+                        </div>
+                        <div class="ai-market-state" id="aiMarketState">—</div>
+                    </div>
+
+
+                    <!-- Main Direction Display -->
+                    <div class="ai-direction-display hacker-terminal">
+                        <div class="ai-direction-badge" id="aiDirectionBadge">SYS.STANDBY</div>
+                        <div class="ai-confidence-block">
+                            <div class="ai-confidence-label">
+                                <span>[>>] NEURAL CONFIDENCE</span>
+                                <span id="aiConfidenceValue" class="glitch-text">0.00%</span>
+                            </div>
+                            <div class="ai-confidence-bar">
+                                <div class="ai-confidence-fill" id="aiConfidenceFill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prediction Reasoning -->
+                    <div class="prediction-reasoning-card" style="background: rgba(0,26,0,0.6); border: 1px solid #00ff41; padding: 15px; margin-bottom: 20px; border-radius: 5px;">
+                        <div class="reasoning-header" style="border-bottom: 1px dashed #00ff41; margin-bottom: 10px; padding-bottom: 5px;">
+                            <h3 style="color: #00ff41; margin: 0; font-size: 1.1rem; text-transform: uppercase;">▶ Prediction Reasoning / الأسباب</h3>
+                        </div>
+                        <div class="reasoning-content" id="tradeReasoning" style="color: #a3e6a3; font-size: 0.95rem; line-height: 1.5;">
+                            AWAITING SIGNAL...
+                        </div>
+                    </div>
+
+                    <!-- Module Breakdown Grid -->
+                    <div class="ai-modules-section">
+                        <button class="ai-modules-toggle" id="aiModulesToggle">
+                            <span>📊 View Analysis Breakdown</span>
+                            <span class="toggle-arrow" id="toggleArrow">▼</span>
+                        </button>
+                        <div class="ai-modules-grid" id="aiModulesGrid" style="display:none;">
+                            <div class="ai-module-item" id="mod-momentum">
+                                <span class="mod-icon">⚡</span>
+                                <span class="mod-name">Momentum</span>
+                                <span class="mod-weight">0%</span>
+                                <div class="mod-bar-wrap"><div class="mod-bar"></div></div>
+                                <span class="mod-bias">—</span>
+                            </div>
+                            <div class="ai-module-item" id="mod-pressure">
+                                <span class="mod-icon">⚖️</span>
+                                <span class="mod-name">Price Pressure</span>
+                                <span class="mod-weight">0%</span>
+                                <div class="mod-bar-wrap"><div class="mod-bar"></div></div>
+                                <span class="mod-bias">—</span>
+                            </div>
+                            <div class="ai-module-item" id="mod-volatility">
+                                <span class="mod-icon">🌪️</span>
+                                <span class="mod-name">Volatility</span>
+                                <span class="mod-weight">0%</span>
+                                <div class="mod-bar-wrap"><div class="mod-bar"></div></div>
+                                <span class="mod-bias">—</span>
+                            </div>
+                            <div class="ai-module-item" id="mod-flow">
+                                <span class="mod-icon">🌊</span>
+                                <span class="mod-name">Trend Flow</span>
+                                <span class="mod-weight">0%</span>
+                                <div class="mod-bar-wrap"><div class="mod-bar"></div></div>
+                                <span class="mod-bias">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analysis Results -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+
+                <!-- TradingView Chart -->
+                <div class="chart-container" id="chartContainer">
+                    <h3 class="chart-title">Live Chart</h3>
+                    <div class="tradingview-widget-container" id="tradingview-widget">
+                        <div id="tradingview_chart"></div>
+                    </div>
+                </div>
+
+
+                <!-- Price Information -->
+                <div class="price-info-card">
+                    <h3>Current Market Data</h3>
+                    <div class="price-grid">
+                        <div class="price-item">
+                            <span class="price-label">Open</span>
+                            <span class="price-value" id="priceOpen">--</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">High</span>
+                            <span class="price-value" id="priceHigh">--</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">Low</span>
+                            <span class="price-value" id="priceLow">--</span>
+                        </div>
+                        <div class="price-item">
+                            <span class="price-label">Close</span>
+                            <span class="price-value highlight" id="priceClose">--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Spinner -->
+            <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing market data...</p>
+            </div>
+        </main>
+
+        <!-- Settings Panel -->
+        <footer class="settings-panel">
+            <div class="settings-container">
+                <div class="settings-header">
+                    <span class="settings-icon">⚙️</span>
+                    <h3>API Configuration</h3>
+                </div>
+                <div class="settings-content">
+                    <div class="input-group">
+                        <label for="apiKey">Twelve Data API Key</label>
+                        <input type="password" id="apiKey" class="input-field" placeholder="Enter your API key" aria-label="Enter Twelve Data API key">
+                    </div>
+                    <button id="saveApiBtn" class="btn-secondary" aria-label="Save API key">Save API Key</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <div class="site-copyright">
+        &copy; 2026 أدوات شعيب &ndash; تحليل احترافي لسوق الفوركس | جميع الحقوق محفوظة
+    </div>
+
+    <script src="elite_logic.js"></script>
+    <script src="advanced_indicators.js"></script>
+    <script src="ai_engine.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
